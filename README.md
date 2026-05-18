@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ticktock – Timesheet Management App
 
-## Getting Started
+A SaaS-style timesheet management application built for the Tentwenty Frontend Developer Assessment.
 
-First, run the development server:
+---
+
+## Setup Instructions
+
+### Prerequisites
+- Node.js 18+
+- npm
+
+### Install & Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Login Credentials
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+Email:    demo@example.com
+Password: password123
+```
 
-## Learn More
+### Run Tests
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm test
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Frameworks & Libraries
 
-## Deploy on Vercel
+| Library | Purpose |
+|---|---|
+| Next.js 16 (App Router) | Framework |
+| TypeScript | Type safety |
+| NextAuth v4 | Authentication (JWT sessions, credentials provider) |
+| Tailwind CSS v4 | Styling |
+| Jest + React Testing Library | Unit & component tests |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+```
+app/
+  (auth)/login/          # Login page
+  (protected)/
+    dashboard/           # Timesheet list with filters & pagination
+    dashboard/week/[id]/ # Weekly task detail view
+  api/
+    auth/[...nextauth]/  # NextAuth handler
+    entries/             # Timesheet entry CRUD
+    tasks/               # Task CRUD
+components/
+  AppHeader.tsx          # Shared header with logout dropdown
+  SessionWrapper.tsx     # Client-side SessionProvider wrapper
+lib/
+  db.ts                  # In-memory data store (495 seeded weeks)
+  utils.ts               # Date formatting helpers
+  types.ts               # Shared TypeScript interfaces
+__tests__/               # Jest + RTL test suites
+```
+
+---
+
+## Assumptions & Notes
+
+- **Data persistence**: The app uses an in-memory store. Data resets on server restart. A real database (e.g. Prisma + PostgreSQL) would replace `lib/db.ts`.
+- **Authentication**: Dummy credentials are hardcoded for demo purposes. A production setup would hash passwords and use a real user table.
+- **495 weeks** of seed data are generated to demonstrate pagination (99 pages × 5 per page), matching the assessment design.
+- All client-side data fetching goes through internal Next.js API routes — no direct in-memory access from components.
+- Status is derived at render time from hours logged: ≥40h = Completed, 1–39h = Incomplete, 0h = Missing.
+
+---
+
+## Time Spent
+
+| Task | Time |
+|---|---|
+| Project setup & auth | ~1h |
+| Dashboard & pagination | ~1.5h |
+| Week detail & task CRUD | ~1.5h |
+| UI polish & responsive layout | ~1h |
+| TypeScript migration | ~1h |
+| Tests | ~30min |
+| **Total** | **~6.5h** |
