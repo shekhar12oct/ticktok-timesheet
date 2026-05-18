@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
@@ -12,7 +12,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: { preventDefault: () => void }) {
     e.preventDefault();
     setError("");
     setLoading(true);
@@ -20,7 +20,7 @@ export default function LoginPage() {
     if (result?.ok) {
       router.push("/dashboard");
     } else {
-      setError("Invalid email or password. Try demo@example.com / password123");
+      setError("Invalid email or password.");
     }
     setLoading(false);
   }

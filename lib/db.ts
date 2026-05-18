@@ -76,3 +76,7 @@ const seeded = seedTasks();
 export let entries: Entry[] = generateEntries();
 export let tasks: Task[] = seeded.tasks;
 export let nextTaskId: number = seeded.nextId;
+
+export function createTaskId(): string {
+  return `t${nextTaskId++}`;
+}
